@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mino — your AI friend on the desktop</title>
+<meta name="description" content="Mino is a desktop AI character for Windows that talks in Urdu, English, Turkish and Pashto, reminds you, wakes you, reads WhatsApp voice notes and helps with your work.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#0f1720; --card:#17222e; --ink:#eef3f7; --mute:#9fb0bf; --acc:#2bc4a4; --acc2:#f2b84b; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:16px/1.6 "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+  .logo { display:flex; gap:10px; align-items:center; font-weight:700; font-size:20px; }
+  .logo img { width:38px; height:38px; border-radius:10px; }
+  .lang button { background:none; border:1px solid #2c3b49; color:var(--mute); border-radius:20px; padding:4px 12px; cursor:pointer; }
+  .lang button.on { color:var(--ink); border-color:var(--acc); }
+  header { padding:60px 0 40px; display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+  h1 { font-size:46px; line-height:1.1; letter-spacing:-.5px; }
+  h1 span { color:var(--acc); }
+  header p { color:var(--mute); font-size:18px; margin:18px 0 26px; }
+  .btn { display:inline-block; padding:13px 24px; border-radius:12px; font-weight:600; text-decoration:none; }
+  .btn.main { background:var(--acc); color:#06211b; }
+  .btn.ghost { border:1px solid #2c3b49; margin-left:10px; }
+  .hero { justify-self:center; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #2bc4a455, #17222e 70%); display:grid; place-items:center; }
+  .hero img { width:170px; border-radius:30px; }
+  h2 { font-size:30px; margin:60px 0 24px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { background:var(--card); border-radius:16px; padding:22px; }
+  .card b { display:block; margin-bottom:6px; font-size:17px; }
+  .card p { color:var(--mute); font-size:15px; }
+  .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .plan { background:var(--card); border-radius:18px; padding:26px; display:flex; flex-direction:column; }
+  .plan.pro { outline:2px solid var(--acc); }
+  .price { font-size:34px; font-weight:700; margin:8px 0 14px; }
+  .price small { font-size:15px; color:var(--mute); font-weight:400; }
+  .plan ul { padding-left:18px; color:var(--mute); flex:1; margin-bottom:20px; }
+  .steps { counter-reset:s; display:grid; gap:12px; }
+  .steps div { background:var(--card); border-radius:14px; padding:16px 18px 16px 56px; position:relative; }
+  .steps div::before { counter-increment:s; content:counter(s); position:absolute; left:18px; top:14px; width:26px; height:26px; border-radius:50%; background:var(--acc2); color:#2a1d00; text-align:center; font-weight:700; }
+  footer { color:var(--mute); font-size:14px; padding:50px 0 40px; border-top:1px solid #22303d; margin-top:70px; }
+  @media (max-width:800px) { header { grid-template-columns:1fr; } h1 { font-size:36px; } .grid,.plans { grid-template-columns:1fr; } .hero { width:200px; height:200px; } .btn.ghost { margin:10px 0 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><img src="icon.png" alt="">Mino</div>
+    <div class="lang"><button data-l="en" class="on">EN</button> <button data-l="tr">TR</button> <button data-l="ur">اردو</button></div>
+  </nav>
+
+  <header>
+    <div>
+      <h1 data-t="h1">Your AI friend <span>on the desktop</span></h1>
+      <p data-t="sub">Mino lives on your Windows screen. Talk to it in Urdu, English, Turkish or Pashto: it answers out loud, reminds you, wakes you up, reads your WhatsApp voice notes and helps with your work.</p>
+      <a class="btn main" id="dl" href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="dl">Download free for Windows</a>
+      <a class="btn ghost" href="#pricing" data-t="see">See prices</a>
+    </div>
+    <div class="hero"><img src="icon.png" alt="Mino"></div>
+  </header>
+
+  <h2 data-t="what">What Mino does</h2>
+  <div class="grid">
+    <div class="card"><b data-t="f1">Talks like a friend</b><p data-t="f1d">Hands-free Live mode, real voices, and you can interrupt it any time.</p></div>
+    <div class="card"><b data-t="f2">Four languages</b><p data-t="f2d">Urdu, English, Turkish and Pashto, with the right voice for each.</p></div>
+    <div class="card"><b data-t="f3">Alarms that really wake you</b><p data-t="f3d">Wakes the PC from sleep, plays your azaan or song, then reads your morning briefing.</p></div>
+    <div class="card"><b data-t="f4">WhatsApp helper</b><p data-t="f4d">Writes messages for you and listens to voice notes, always asking before it sends.</p></div>
+    <div class="card"><b data-t="f5">Remembers you</b><p data-t="f5d">Your people, plans and likes stay on your own PC.</p></div>
+    <div class="card"><b data-t="f6">Phone app</b><p data-t="f6d">Talk to Mino from your phone, at home or outside.</p></div>
+  </div>
+
+  <h2 id="pricing" data-t="prices">Prices</h2>
+  <div class="plans">
+    <div class="plan"><b data-t="free">Free</b><div class="price">$0</div>
+      <ul><li data-t="fr1">Chat and voice</li><li data-t="fr2">Reminders</li><li data-t="fr3">1 character</li></ul>
+      <a class="btn ghost" style="margin:0;text-align:center" href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="dl2">Download</a></div>
+    <div class="plan pro"><b>Pro</b><div class="price" id="proPrice">$20 <small data-t="pm">one-time</small></div>
+      <ul><li data-t="p1">Everything in Free</li><li data-t="p2">Live mode, alarms with wake from sleep</li><li data-t="p3">WhatsApp, Gmail and Calendar</li><li data-t="p4">Phone app, custom characters, own voice</li><li data-t="p5">Use on up to 3 PCs, forever</li></ul>
+      <a class="btn main" style="text-align:center" id="buy" href="#" data-t="buy">Buy Pro</a></div>
+    <div class="plan"><b data-t="trial">7-day trial</b><div class="price">$0</div>
+      <ul><li data-t="t1">All Pro features for 7 days</li><li data-t="t2">No card needed</li><li data-t="t3">Starts on first launch</li></ul>
+      <a class="btn ghost" style="margin:0;text-align:center" href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="dl3">Try it</a></div>
+  </div>
+
+  <h2 data-t="how">After you buy</h2>
+  <div class="steps">
+    <div data-t="s1">Your licence key arrives by email right after payment.</div>
+    <div data-t="s2">Open Mino → Settings → Licence, paste the key and press Activate.</div>
+    <div data-t="s3">Pro is on. It needs the internet once to activate, then works offline too.</div>
+  </div>
+
+  <footer>© 2026 Mino · <span data-t="made">Made in Istanbul</span> · <a href="mailto:PUT_SUPPORT_EMAIL_HERE" data-t="contact">Contact</a></footer>
+</div>
+
+<script>
+// Fill these two in after creating the product on Gumroad
+const BUY_LINK = 'https://muheebkhan45.gumroad.com/l/lbizie';
+document.getElementById('buy').href = BUY_LINK;
+
+const T = {
+  tr: { h1:'Masaüstündeki <span>yapay zeka arkadaşın</span>', sub:'Mino Windows ekranında yaşar. Onunla Urduca, İngilizce, Türkçe veya Peştuca konuş: sesli cevap verir, hatırlatır, seni uyandırır, WhatsApp sesli mesajlarını dinler ve işlerinde yardım eder.', dl:'Windows için ücretsiz indir', see:'Fiyatları gör', what:'Mino neler yapar', f1:'Bir arkadaş gibi konuşur', f1d:'Eller serbest Canlı mod, gerçek sesler; istediğin an sözünü kesebilirsin.', f2:'Dört dil', f2d:'Urduca, İngilizce, Türkçe ve Peştuca, her biri için doğru ses.', f3:'Gerçekten uyandıran alarmlar', f3d:'Bilgisayarı uykudan uyandırır, ezanını veya şarkını çalar, sonra sabah özetini okur.', f4:'WhatsApp yardımcısı', f4d:'Mesajlarını yazar ve sesli mesajları dinler; göndermeden önce her zaman sorar.', f5:'Seni hatırlar', f5d:'İnsanların, planların ve sevdiklerin kendi bilgisayarında kalır.', f6:'Telefon uygulaması', f6d:'Evde ya da dışarıda, telefonundan Mino ile konuş.', prices:'Fiyatlar', free:'Ücretsiz', fr1:'Sohbet ve ses', fr2:'Hatırlatıcılar', fr3:'1 karakter', dl2:'İndir', pm:'tek seferlik', p1:'Ücretsiz plandaki her şey', p2:'Canlı mod, uykudan uyandıran alarmlar', p3:'WhatsApp, Gmail ve Takvim', p4:'Telefon uygulaması, özel karakterler, kendi sesin', p5:'3 bilgisayara kadar, ömür boyu', buy:'Pro satın al', trial:'7 günlük deneme', t1:'7 gün boyunca tüm Pro özellikleri', t2:'Kart gerekmez', t3:'İlk açılışta başlar', dl3:'Dene', how:'Satın aldıktan sonra', s1:'Lisans anahtarın ödemeden hemen sonra e-postana gelir.', s2:'Mino → Ayarlar → Lisans\'ı aç, anahtarı yapıştır ve Etkinleştir\'e bas.', s3:'Pro açıldı. Etkinleştirmek için bir kez internet gerekir, sonra çevrimdışı da çalışır.', made:'İstanbul\'da yapıldı', contact:'İletişim' },
+  ur: { h1:'آپ کا AI دوست <span>ڈیسک ٹاپ پر</span>', sub:'مینو آپ کی ونڈوز اسکرین پر رہتی ہے۔ اس سے اردو، انگریزی، ترکی یا پشتو میں بات کریں: یہ بول کر جواب دیتی ہے، یاد دلاتی ہے، جگاتی ہے، واٹس ایپ وائس نوٹ سنتی ہے اور کام میں مدد کرتی ہے۔', dl:'ونڈوز کے لیے مفت ڈاؤن لوڈ', see:'قیمتیں دیکھیں', what:'مینو کیا کرتی ہے', f1:'دوست کی طرح بات', f1d:'ہینڈز فری لائیو موڈ، اصلی آوازیں، اور آپ کسی بھی وقت اسے روک سکتے ہیں۔', f2:'چار زبانیں', f2d:'اردو، انگریزی، ترکی اور پشتو، ہر ایک کے لیے صحیح آواز۔', f3:'الارم جو واقعی جگائے', f3d:'پی سی کو سلیپ سے جگاتی ہے، آپ کی اذان یا گانا چلاتی ہے، پھر صبح کی بریفنگ سناتی ہے۔', f4:'واٹس ایپ مددگار', f4d:'آپ کے پیغام لکھتی ہے اور وائس نوٹ سنتی ہے، بھیجنے سے پہلے ہمیشہ پوچھتی ہے۔', f5:'آپ کو یاد رکھتی ہے', f5d:'آپ کے لوگ، منصوبے اور پسند آپ کے اپنے پی سی پر رہتے ہیں۔', f6:'فون ایپ', f6d:'گھر ہو یا باہر، فون سے مینو سے بات کریں۔', prices:'قیمتیں', free:'مفت', fr1:'چیٹ اور آواز', fr2:'یاد دہانیاں', fr3:'ایک کردار', dl2:'ڈاؤن لوڈ', pm:'ایک بار', p1:'مفت والی ہر چیز', p2:'لائیو موڈ، سلیپ سے جگانے والے الارم', p3:'واٹس ایپ، جی میل اور کیلنڈر', p4:'فون ایپ، اپنے کردار، اپنی آواز', p5:'3 پی سی تک، ہمیشہ کے لیے', buy:'پرو خریدیں', trial:'7 دن کا ٹرائل', t1:'7 دن تک پرو کی ہر چیز', t2:'کارڈ کی ضرورت نہیں', t3:'پہلی بار کھولنے پر شروع', dl3:'آزمائیں', how:'خریدنے کے بعد', s1:'ادائیگی کے فوراً بعد لائسنس کوڈ آپ کی ای میل پر آ جاتا ہے۔', s2:'مینو ← سیٹنگز ← لائسنس کھولیں، کوڈ پیسٹ کریں اور ایکٹیویٹ دبائیں۔', s3:'پرو چالو۔ ایکٹیویٹ کرنے کے لیے ایک بار انٹرنیٹ چاہیے، پھر آف لائن بھی چلتی ہے۔', made:'استنبول میں بنی', contact:'رابطہ' }
+};
+const orig = {}; document.querySelectorAll('[data-t]').forEach(e => orig[e.dataset.t] = e.innerHTML);
+function setLang(l) {
+  document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = (T[l] && T[l][e.dataset.t]) || orig[e.dataset.t]; });
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ur' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  try { localStorage.setItem('minoLang', l); } catch (e) {}
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+let start = 'en'; try { start = localStorage.getItem('minoLang') || (navigator.language || '').slice(0, 2); } catch (e) {}
+if (T[start]) setLang(start);
+</script>
+</body>
+</html>
