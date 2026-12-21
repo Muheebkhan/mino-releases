@@ -40,16 +40,54 @@
   .steps { counter-reset:s; display:grid; gap:12px; }
   .steps div { background:var(--card); border-radius:14px; padding:16px 18px 16px 56px; position:relative; }
   .steps div::before { counter-increment:s; content:counter(s); position:absolute; left:18px; top:14px; width:26px; height:26px; border-radius:50%; background:var(--acc2); color:#2a1d00; text-align:center; font-weight:700; }
-  footer { color:var(--mute); font-size:14px; padding:50px 0 40px; border-top:1px solid #22303d; margin-top:70px; }
+  .topbar { position:sticky; top:0; z-index:10; background:#0f1720ee; backdrop-filter:blur(8px); border-bottom:1px solid #1e2b37; }
+  nav { gap:20px; padding:14px 0; }
+  .logo { text-decoration:none; }
+  .menu { display:flex; gap:26px; }
+  .menu a { text-decoration:none; color:var(--mute); font-size:15px; }
+  .menu a:hover { color:var(--ink); }
+  .navr { display:flex; align-items:center; gap:10px; }
+  #langSel { background:#17222e; color:var(--ink); border:1px solid #2c3b49; border-radius:10px; padding:7px 10px; font:inherit; font-size:14px; }
+  .pill { background:var(--ink); color:#0f1720; text-decoration:none; font-weight:600; font-size:14px; padding:9px 18px; border-radius:22px; }
+  .burger { display:none; background:none; border:1px solid #2c3b49; color:var(--ink); border-radius:10px; padding:6px 10px; font-size:18px; cursor:pointer; }
+  footer { background:#0b1118; border-top:1px solid #1e2b37; margin-top:80px; color:var(--mute); font-size:15px; }
+  .ftop { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; padding:50px 0 36px; border-bottom:1px solid #1e2b37; }
+  .fbrand .logo { color:var(--ink); }
+  .fbrand p { margin:14px 0 18px; max-width:440px; line-height:1.7; }
+  .social { display:flex; gap:10px; }
+  .social a { width:38px; height:38px; border-radius:50%; background:#17222e; display:grid; place-items:center; color:var(--ink); }
+  .fbox { background:var(--card); border-radius:18px; padding:24px; }
+  .fbox b { color:var(--ink); font-size:18px; }
+  .fbox p { margin:6px 0 16px; }
+  .fcols { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:36px 0 40px; }
+  .fcols b { display:block; color:var(--ink); margin-bottom:12px; }
+  .fcols a, .fcols .fmute { display:block; text-decoration:none; color:var(--mute); margin-bottom:9px; }
+  .fcols a:hover { color:var(--ink); }
+  .fbottom { border-top:1px solid #1e2b37; font-size:13px; }
+  .fbottom .wrap { display:flex; justify-content:space-between; padding:18px 22px; }
+  @media (max-width:900px) { .burger { display:block; } .menu { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; gap:0; background:#0f1720; border-bottom:1px solid #1e2b37; } .menu.open { display:flex; } .menu a { padding:14px 22px; border-top:1px solid #1e2b37; } .ftop { grid-template-columns:1fr; } .fcols { grid-template-columns:1fr 1fr; } .pill { display:none; } }
   @media (max-width:800px) { header { grid-template-columns:1fr; } h1 { font-size:36px; } .grid,.plans { grid-template-columns:1fr; } .hero { width:200px; height:200px; } .btn.ghost { margin:10px 0 0; } }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="topbar"><div class="wrap">
   <nav>
-    <div class="logo"><img src="mino-face.png" alt="" style="object-fit:contain;background:#17222e">Mino</div>
-    <div class="lang"><button data-l="en" class="on">EN</button> <button data-l="tr">TR</button> <button data-l="ur">اردو</button></div>
+    <a class="logo" href="#top"><img src="mino-face.png" alt="" style="object-fit:contain;background:#17222e">Mino</a>
+    <div class="menu" id="menu">
+      <a href="#top" data-t="m1">Home</a>
+      <a href="#features" data-t="m2">Features</a>
+      <a href="#pricing" data-t="m3">Prices</a>
+      <a href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="m4">Download</a>
+      <a href="#support" data-t="m5">Help</a>
+    </div>
+    <div class="navr">
+      <select id="langSel" aria-label="Language"><option value="en">English</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select>
+      <a class="pill" id="buyTop" href="#" data-t="buy">Buy Pro</a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
   </nav>
+</div></div>
+<div class="wrap" id="top">
 
   <header>
     <div>
@@ -61,7 +99,7 @@
     <div class="hero"><img src="mino-face.png" alt="Mino"></div>
   </header>
 
-  <h2 data-t="what">What Mino does</h2>
+  <h2 id="features" data-t="what">What Mino does</h2>
   <div class="grid">
     <div class="card"><b data-t="f1">Talks like a friend</b><p data-t="f1d">Hands-free Live mode, real voices, and you can interrupt it any time.</p></div>
     <div class="card"><b data-t="f2">Four languages</b><p data-t="f2d">Urdu, English, Turkish and Pashto, with the right voice for each.</p></div>
@@ -84,33 +122,60 @@
       <a class="btn ghost" style="margin:0;text-align:center" href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="dl3">Try it</a></div>
   </div>
 
-  <h2 data-t="how">After you buy</h2>
+  <h2 id="support" data-t="how">After you buy</h2>
   <div class="steps">
     <div data-t="s1">Your licence key arrives by email right after payment.</div>
     <div data-t="s2">Open Mino → Settings → Licence, paste the key and press Activate.</div>
     <div data-t="s3">Pro is on. It needs the internet once to activate, then works offline too.</div>
   </div>
 
-  <footer>© 2026 Mino · <span data-t="made">Made in Istanbul</span> · <a href="mailto:PUT_SUPPORT_EMAIL_HERE" data-t="contact">Contact</a></footer>
 </div>
+<footer>
+  <div class="wrap">
+    <div class="ftop">
+      <div class="fbrand">
+        <div class="logo"><img src="mino-face.png" alt="" style="object-fit:contain;background:#17222e">Mino</div>
+        <p data-t="fabout">Mino is a desktop AI friend for Windows. It talks in Urdu, English, Turkish and Pashto, and helps with your day, your messages and your work.</p>
+        <div class="social"><a href="https://www.instagram.com/muhittin.khan/" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://github.com/Muheebkhan/mino-releases" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a></div>
+      </div>
+      <div class="fbox">
+        <b data-t="stay">Get Mino</b>
+        <p data-t="stayd">Download free and try every Pro feature for 7 days. No card needed.</p>
+        <a class="btn main" href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="dl">Download free for Windows</a>
+      </div>
+    </div>
+    <div class="fcols">
+      <div><b data-t="c1">Mino</b><a href="#features" data-t="m2">Features</a><a href="#pricing" data-t="m3">Prices</a><a href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="m4">Download</a></div>
+      <div><b data-t="c2">Buy</b><a id="buyFoot" href="#" data-t="buy">Buy Pro</a><a href="#support" data-t="how">After you buy</a></div>
+      <div><b data-t="c3">Help</b><a href="#support" data-t="c3a">Activate your key</a><a href="https://github.com/Muheebkhan/mino-releases/releases" data-t="c3b">All versions</a></div>
+      <div><b data-t="c4">Contact</b><span class="fmute" data-t="c4a">Istanbul, Türkiye</span><a href="https://www.instagram.com/muhittin.khan/">Instagram: muhittin.khan</a></div>
+    </div>
+  </div>
+  <div class="fbottom"><div class="wrap"><span>© 2026 Mino. <span data-t="rights">All rights reserved.</span></span><span data-t="made">Made in Istanbul</span></div></div>
+</footer>
 
 <script>
 // Fill these two in after creating the product on Gumroad
 const BUY_LINK = 'https://muheebkhan45.gumroad.com/l/lbizie';
-document.getElementById('buy').href = BUY_LINK;
+['buy','buyTop','buyFoot'].forEach(id => document.getElementById(id).href = BUY_LINK);
+document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
 
 const T = {
-  tr: { h1:'Masaüstündeki <span>yapay zeka arkadaşın</span>', sub:'Mino Windows ekranında yaşar. Onunla Urduca, İngilizce, Türkçe veya Peştuca konuş: sesli cevap verir, hatırlatır, seni uyandırır, WhatsApp sesli mesajlarını dinler ve işlerinde yardım eder.', dl:'Windows için ücretsiz indir', see:'Fiyatları gör', what:'Mino neler yapar', f1:'Bir arkadaş gibi konuşur', f1d:'Eller serbest Canlı mod, gerçek sesler; istediğin an sözünü kesebilirsin.', f2:'Dört dil', f2d:'Urduca, İngilizce, Türkçe ve Peştuca, her biri için doğru ses.', f3:'Gerçekten uyandıran alarmlar', f3d:'Bilgisayarı uykudan uyandırır, ezanını veya şarkını çalar, sonra sabah özetini okur.', f4:'WhatsApp yardımcısı', f4d:'Mesajlarını yazar ve sesli mesajları dinler; göndermeden önce her zaman sorar.', f5:'Seni hatırlar', f5d:'İnsanların, planların ve sevdiklerin kendi bilgisayarında kalır.', f6:'Telefon uygulaması', f6d:'Evde ya da dışarıda, telefonundan Mino ile konuş.', prices:'Fiyatlar', free:'Ücretsiz', fr1:'Günde 30 mesaj', fr2:'Ses, Canlı mod ve alarmlar', fr3:'Hatırlatıcılar ve hafıza', dl2:'İndir', pm:'tek seferlik', p1:'Sınırsız mesaj', p2:'WhatsApp: Mino mesajları senin için gönderir', p3:'Her yerden telefon uygulaması', p4:'Kendi karakterlerin, Derin düşünme, web yardımcısı', p5:'3 bilgisayara kadar, ömür boyu', buy:'Pro satın al', trial:'7 günlük deneme', t1:'7 gün boyunca tüm Pro özellikleri', t2:'Kart gerekmez', t3:'İlk açılışta başlar', dl3:'Dene', how:'Satın aldıktan sonra', s1:'Lisans anahtarın ödemeden hemen sonra e-postana gelir.', s2:'Mino → Ayarlar → Lisans\'ı aç, anahtarı yapıştır ve Etkinleştir\'e bas.', s3:'Pro açıldı. Etkinleştirmek için bir kez internet gerekir, sonra çevrimdışı da çalışır.', made:'İstanbul\'da yapıldı', contact:'İletişim' },
-  ur: { h1:'آپ کا AI دوست <span>ڈیسک ٹاپ پر</span>', sub:'مینو آپ کی ونڈوز اسکرین پر رہتی ہے۔ اس سے اردو، انگریزی، ترکی یا پشتو میں بات کریں: یہ بول کر جواب دیتی ہے، یاد دلاتی ہے، جگاتی ہے، واٹس ایپ وائس نوٹ سنتی ہے اور کام میں مدد کرتی ہے۔', dl:'ونڈوز کے لیے مفت ڈاؤن لوڈ', see:'قیمتیں دیکھیں', what:'مینو کیا کرتی ہے', f1:'دوست کی طرح بات', f1d:'ہینڈز فری لائیو موڈ، اصلی آوازیں، اور آپ کسی بھی وقت اسے روک سکتے ہیں۔', f2:'چار زبانیں', f2d:'اردو، انگریزی، ترکی اور پشتو، ہر ایک کے لیے صحیح آواز۔', f3:'الارم جو واقعی جگائے', f3d:'پی سی کو سلیپ سے جگاتی ہے، آپ کی اذان یا گانا چلاتی ہے، پھر صبح کی بریفنگ سناتی ہے۔', f4:'واٹس ایپ مددگار', f4d:'آپ کے پیغام لکھتی ہے اور وائس نوٹ سنتی ہے، بھیجنے سے پہلے ہمیشہ پوچھتی ہے۔', f5:'آپ کو یاد رکھتی ہے', f5d:'آپ کے لوگ، منصوبے اور پسند آپ کے اپنے پی سی پر رہتے ہیں۔', f6:'فون ایپ', f6d:'گھر ہو یا باہر، فون سے مینو سے بات کریں۔', prices:'قیمتیں', free:'مفت', fr1:'روزانہ 30 پیغامات', fr2:'آواز، لائیو موڈ اور الارم', fr3:'یاد دہانیاں اور یادداشت', dl2:'ڈاؤن لوڈ', pm:'ایک بار', p1:'لامحدود پیغامات', p2:'واٹس ایپ: مینو آپ کے لیے پیغام بھیجے', p3:'کہیں سے بھی فون ایپ', p4:'اپنے کردار، گہری سوچ، ویب مددگار', p5:'3 پی سی تک، ہمیشہ کے لیے', buy:'پرو خریدیں', trial:'7 دن کا ٹرائل', t1:'7 دن تک پرو کی ہر چیز', t2:'کارڈ کی ضرورت نہیں', t3:'پہلی بار کھولنے پر شروع', dl3:'آزمائیں', how:'خریدنے کے بعد', s1:'ادائیگی کے فوراً بعد لائسنس کوڈ آپ کی ای میل پر آ جاتا ہے۔', s2:'مینو ← سیٹنگز ← لائسنس کھولیں، کوڈ پیسٹ کریں اور ایکٹیویٹ دبائیں۔', s3:'پرو چالو۔ ایکٹیویٹ کرنے کے لیے ایک بار انٹرنیٹ چاہیے، پھر آف لائن بھی چلتی ہے۔', made:'استنبول میں بنی', contact:'رابطہ' }
+  tr: { h1:'Masaüstündeki <span>yapay zeka arkadaşın</span>', sub:'Mino Windows ekranında yaşar. Onunla Urduca, İngilizce, Türkçe veya Peştuca konuş: sesli cevap verir, hatırlatır, seni uyandırır, WhatsApp sesli mesajlarını dinler ve işlerinde yardım eder.', dl:'Windows için ücretsiz indir', see:'Fiyatları gör', what:'Mino neler yapar', f1:'Bir arkadaş gibi konuşur', f1d:'Eller serbest Canlı mod, gerçek sesler; istediğin an sözünü kesebilirsin.', f2:'Dört dil', f2d:'Urduca, İngilizce, Türkçe ve Peştuca, her biri için doğru ses.', f3:'Gerçekten uyandıran alarmlar', f3d:'Bilgisayarı uykudan uyandırır, ezanını veya şarkını çalar, sonra sabah özetini okur.', f4:'WhatsApp yardımcısı', f4d:'Mesajlarını yazar ve sesli mesajları dinler; göndermeden önce her zaman sorar.', f5:'Seni hatırlar', f5d:'İnsanların, planların ve sevdiklerin kendi bilgisayarında kalır.', f6:'Telefon uygulaması', f6d:'Evde ya da dışarıda, telefonundan Mino ile konuş.', prices:'Fiyatlar', free:'Ücretsiz', fr1:'Günde 30 mesaj', fr2:'Ses, Canlı mod ve alarmlar', fr3:'Hatırlatıcılar ve hafıza', dl2:'İndir', pm:'tek seferlik', p1:'Sınırsız mesaj', p2:'WhatsApp: Mino mesajları senin için gönderir', p3:'Her yerden telefon uygulaması', p4:'Kendi karakterlerin, Derin düşünme, web yardımcısı', p5:'3 bilgisayara kadar, ömür boyu', buy:'Pro satın al', trial:'7 günlük deneme', t1:'7 gün boyunca tüm Pro özellikleri', t2:'Kart gerekmez', t3:'İlk açılışta başlar', dl3:'Dene', how:'Satın aldıktan sonra', s1:'Lisans anahtarın ödemeden hemen sonra e-postana gelir.', s2:'Mino → Ayarlar → Lisans\'ı aç, anahtarı yapıştır ve Etkinleştir\'e bas.', s3:'Pro açıldı. Etkinleştirmek için bir kez internet gerekir, sonra çevrimdışı da çalışır.', made:'İstanbul\'da yapıldı', contact:'İletişim', m1:'Ana sayfa', m2:'Özellikler', m3:'Fiyatlar', m4:'İndir', m5:'Yardım', fabout:'Mino, Windows için bir masaüstü yapay zeka arkadaşıdır. Urduca, İngilizce, Türkçe ve Peştuca konuşur; günün, mesajların ve işlerinde yardım eder.', stay:'Mino\'yu edin', stayd:'Ücretsiz indir ve tüm Pro özelliklerini 7 gün dene. Kart gerekmez.', c1:'Mino', c2:'Satın al', c3:'Yardım', c3a:'Anahtarını etkinleştir', c3b:'Tüm sürümler', c4:'İletişim', c4a:'İstanbul, Türkiye', rights:'Tüm hakları saklıdır.' },
+  ur: { h1:'آپ کا AI دوست <span>ڈیسک ٹاپ پر</span>', sub:'مینو آپ کی ونڈوز اسکرین پر رہتی ہے۔ اس سے اردو، انگریزی، ترکی یا پشتو میں بات کریں: یہ بول کر جواب دیتی ہے، یاد دلاتی ہے، جگاتی ہے، واٹس ایپ وائس نوٹ سنتی ہے اور کام میں مدد کرتی ہے۔', dl:'ونڈوز کے لیے مفت ڈاؤن لوڈ', see:'قیمتیں دیکھیں', what:'مینو کیا کرتی ہے', f1:'دوست کی طرح بات', f1d:'ہینڈز فری لائیو موڈ، اصلی آوازیں، اور آپ کسی بھی وقت اسے روک سکتے ہیں۔', f2:'چار زبانیں', f2d:'اردو، انگریزی، ترکی اور پشتو، ہر ایک کے لیے صحیح آواز۔', f3:'الارم جو واقعی جگائے', f3d:'پی سی کو سلیپ سے جگاتی ہے، آپ کی اذان یا گانا چلاتی ہے، پھر صبح کی بریفنگ سناتی ہے۔', f4:'واٹس ایپ مددگار', f4d:'آپ کے پیغام لکھتی ہے اور وائس نوٹ سنتی ہے، بھیجنے سے پہلے ہمیشہ پوچھتی ہے۔', f5:'آپ کو یاد رکھتی ہے', f5d:'آپ کے لوگ، منصوبے اور پسند آپ کے اپنے پی سی پر رہتے ہیں۔', f6:'فون ایپ', f6d:'گھر ہو یا باہر، فون سے مینو سے بات کریں۔', prices:'قیمتیں', free:'مفت', fr1:'روزانہ 30 پیغامات', fr2:'آواز، لائیو موڈ اور الارم', fr3:'یاد دہانیاں اور یادداشت', dl2:'ڈاؤن لوڈ', pm:'ایک بار', p1:'لامحدود پیغامات', p2:'واٹس ایپ: مینو آپ کے لیے پیغام بھیجے', p3:'کہیں سے بھی فون ایپ', p4:'اپنے کردار، گہری سوچ، ویب مددگار', p5:'3 پی سی تک، ہمیشہ کے لیے', buy:'پرو خریدیں', trial:'7 دن کا ٹرائل', t1:'7 دن تک پرو کی ہر چیز', t2:'کارڈ کی ضرورت نہیں', t3:'پہلی بار کھولنے پر شروع', dl3:'آزمائیں', how:'خریدنے کے بعد', s1:'ادائیگی کے فوراً بعد لائسنس کوڈ آپ کی ای میل پر آ جاتا ہے۔', s2:'مینو ← سیٹنگز ← لائسنس کھولیں، کوڈ پیسٹ کریں اور ایکٹیویٹ دبائیں۔', s3:'پرو چالو۔ ایکٹیویٹ کرنے کے لیے ایک بار انٹرنیٹ چاہیے، پھر آف لائن بھی چلتی ہے۔', made:'استنبول میں بنی', contact:'رابطہ', m1:'ہوم', m2:'خصوصیات', m3:'قیمتیں', m4:'ڈاؤن لوڈ', m5:'مدد', fabout:'مینو ونڈوز کے لیے ایک ڈیسک ٹاپ AI دوست ہے۔ یہ اردو، انگریزی، ترکی اور پشتو بولتی ہے، اور آپ کے دن، پیغامات اور کام میں مدد کرتی ہے۔', stay:'مینو حاصل کریں', stayd:'مفت ڈاؤن لوڈ کریں اور 7 دن تک پرو کی ہر چیز آزمائیں۔ کارڈ کی ضرورت نہیں۔', c1:'مینو', c2:'خریدیں', c3:'مدد', c3a:'اپنی کی ایکٹیویٹ کریں', c3b:'تمام ورژن', c4:'رابطہ', c4a:'استنبول، ترکی', rights:'جملہ حقوق محفوظ ہیں۔' }
 };
-const orig = {}; document.querySelectorAll('[data-t]').forEach(e => orig[e.dataset.t] = e.innerHTML);
+const orig = new Map(); document.querySelectorAll('[data-t]').forEach(e => orig.set(e, e.innerHTML));
 function setLang(l) {
-  document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = (T[l] && T[l][e.dataset.t]) || orig[e.dataset.t]; });
+  document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = (T[l] && T[l][e.dataset.t]) || orig.get(e); });
   document.documentElement.lang = l; document.documentElement.dir = l === 'ur' ? 'rtl' : 'ltr';
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('langSel').value = l;
   try { localStorage.setItem('minoLang', l); } catch (e) {}
 }
-document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+document.getElementById('langSel').onchange = (e) => setLang(e.target.value);
 let start = 'en'; try { start = localStorage.getItem('minoLang') || (navigator.language || '').slice(0, 2); } catch (e) {}
 if (T[start]) setLang(start);
 </script>
