@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mino — your AI friend on the desktop</title>
 <meta name="description" content="Mino is a desktop AI character for Windows that talks in Urdu, English, Turkish and Pashto, reminds you, wakes you, reads WhatsApp voice notes and helps with your work.">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="mino-face.png">
 <style>
   :root { --bg:#0f1720; --card:#17222e; --ink:#eef3f7; --mute:#9fb0bf; --acc:#2bc4a4; --acc2:#f2b84b; }
   * { box-sizing:border-box; margin:0; }
@@ -25,7 +25,7 @@
   .btn.main { background:var(--acc); color:#06211b; }
   .btn.ghost { border:1px solid #2c3b49; margin-left:10px; }
   .hero { justify-self:center; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #2bc4a455, #17222e 70%); display:grid; place-items:center; }
-  .hero img { width:170px; border-radius:30px; }
+  .hero img { width:230px; margin-top:-30px; filter:drop-shadow(0 18px 30px #0008); }
   h2 { font-size:30px; margin:60px 0 24px; }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
   .card { background:var(--card); border-radius:16px; padding:22px; }
@@ -47,7 +47,7 @@
 <body>
 <div class="wrap">
   <nav>
-    <div class="logo"><img src="icon.png" alt="">Mino</div>
+    <div class="logo"><img src="mino-face.png" alt="" style="object-fit:contain;background:#17222e">Mino</div>
     <div class="lang"><button data-l="en" class="on">EN</button> <button data-l="tr">TR</button> <button data-l="ur">اردو</button></div>
   </nav>
 
@@ -58,7 +58,7 @@
       <a class="btn main" id="dl" href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="dl">Download free for Windows</a>
       <a class="btn ghost" href="#pricing" data-t="see">See prices</a>
     </div>
-    <div class="hero"><img src="icon.png" alt="Mino"></div>
+    <div class="hero"><img src="mino-face.png" alt="Mino"></div>
   </header>
 
   <h2 data-t="what">What Mino does</h2>
@@ -74,10 +74,10 @@
   <h2 id="pricing" data-t="prices">Prices</h2>
   <div class="plans">
     <div class="plan"><b data-t="free">Free</b><div class="price">$0</div>
-      <ul><li data-t="fr1">Chat and voice</li><li data-t="fr2">Reminders</li><li data-t="fr3">1 character</li></ul>
+      <ul><li data-t="fr1">30 messages a day</li><li data-t="fr2">Voice, Live mode and alarms</li><li data-t="fr3">Reminders and memory</li></ul>
       <a class="btn ghost" style="margin:0;text-align:center" href="https://github.com/Muheebkhan/mino-releases/releases/latest" data-t="dl2">Download</a></div>
     <div class="plan pro"><b>Pro</b><div class="price" id="proPrice">$20 <small data-t="pm">one-time</small></div>
-      <ul><li data-t="p1">Everything in Free</li><li data-t="p2">Live mode, alarms with wake from sleep</li><li data-t="p3">WhatsApp, Gmail and Calendar</li><li data-t="p4">Phone app, custom characters, own voice</li><li data-t="p5">Use on up to 3 PCs, forever</li></ul>
+      <ul><li data-t="p1">Unlimited messages</li><li data-t="p2">WhatsApp: Mino sends messages for you</li><li data-t="p3">Phone app from anywhere</li><li data-t="p4">Your own characters, Deep thinking, web helper</li><li data-t="p5">Use on up to 3 PCs, forever</li></ul>
       <a class="btn main" style="text-align:center" id="buy" href="#" data-t="buy">Buy Pro</a></div>
     <div class="plan"><b data-t="trial">7-day trial</b><div class="price">$0</div>
       <ul><li data-t="t1">All Pro features for 7 days</li><li data-t="t2">No card needed</li><li data-t="t3">Starts on first launch</li></ul>
@@ -100,8 +100,8 @@ const BUY_LINK = 'https://muheebkhan45.gumroad.com/l/lbizie';
 document.getElementById('buy').href = BUY_LINK;
 
 const T = {
-  tr: { h1:'Masaüstündeki <span>yapay zeka arkadaşın</span>', sub:'Mino Windows ekranında yaşar. Onunla Urduca, İngilizce, Türkçe veya Peştuca konuş: sesli cevap verir, hatırlatır, seni uyandırır, WhatsApp sesli mesajlarını dinler ve işlerinde yardım eder.', dl:'Windows için ücretsiz indir', see:'Fiyatları gör', what:'Mino neler yapar', f1:'Bir arkadaş gibi konuşur', f1d:'Eller serbest Canlı mod, gerçek sesler; istediğin an sözünü kesebilirsin.', f2:'Dört dil', f2d:'Urduca, İngilizce, Türkçe ve Peştuca, her biri için doğru ses.', f3:'Gerçekten uyandıran alarmlar', f3d:'Bilgisayarı uykudan uyandırır, ezanını veya şarkını çalar, sonra sabah özetini okur.', f4:'WhatsApp yardımcısı', f4d:'Mesajlarını yazar ve sesli mesajları dinler; göndermeden önce her zaman sorar.', f5:'Seni hatırlar', f5d:'İnsanların, planların ve sevdiklerin kendi bilgisayarında kalır.', f6:'Telefon uygulaması', f6d:'Evde ya da dışarıda, telefonundan Mino ile konuş.', prices:'Fiyatlar', free:'Ücretsiz', fr1:'Sohbet ve ses', fr2:'Hatırlatıcılar', fr3:'1 karakter', dl2:'İndir', pm:'tek seferlik', p1:'Ücretsiz plandaki her şey', p2:'Canlı mod, uykudan uyandıran alarmlar', p3:'WhatsApp, Gmail ve Takvim', p4:'Telefon uygulaması, özel karakterler, kendi sesin', p5:'3 bilgisayara kadar, ömür boyu', buy:'Pro satın al', trial:'7 günlük deneme', t1:'7 gün boyunca tüm Pro özellikleri', t2:'Kart gerekmez', t3:'İlk açılışta başlar', dl3:'Dene', how:'Satın aldıktan sonra', s1:'Lisans anahtarın ödemeden hemen sonra e-postana gelir.', s2:'Mino → Ayarlar → Lisans\'ı aç, anahtarı yapıştır ve Etkinleştir\'e bas.', s3:'Pro açıldı. Etkinleştirmek için bir kez internet gerekir, sonra çevrimdışı da çalışır.', made:'İstanbul\'da yapıldı', contact:'İletişim' },
-  ur: { h1:'آپ کا AI دوست <span>ڈیسک ٹاپ پر</span>', sub:'مینو آپ کی ونڈوز اسکرین پر رہتی ہے۔ اس سے اردو، انگریزی، ترکی یا پشتو میں بات کریں: یہ بول کر جواب دیتی ہے، یاد دلاتی ہے، جگاتی ہے، واٹس ایپ وائس نوٹ سنتی ہے اور کام میں مدد کرتی ہے۔', dl:'ونڈوز کے لیے مفت ڈاؤن لوڈ', see:'قیمتیں دیکھیں', what:'مینو کیا کرتی ہے', f1:'دوست کی طرح بات', f1d:'ہینڈز فری لائیو موڈ، اصلی آوازیں، اور آپ کسی بھی وقت اسے روک سکتے ہیں۔', f2:'چار زبانیں', f2d:'اردو، انگریزی، ترکی اور پشتو، ہر ایک کے لیے صحیح آواز۔', f3:'الارم جو واقعی جگائے', f3d:'پی سی کو سلیپ سے جگاتی ہے، آپ کی اذان یا گانا چلاتی ہے، پھر صبح کی بریفنگ سناتی ہے۔', f4:'واٹس ایپ مددگار', f4d:'آپ کے پیغام لکھتی ہے اور وائس نوٹ سنتی ہے، بھیجنے سے پہلے ہمیشہ پوچھتی ہے۔', f5:'آپ کو یاد رکھتی ہے', f5d:'آپ کے لوگ، منصوبے اور پسند آپ کے اپنے پی سی پر رہتے ہیں۔', f6:'فون ایپ', f6d:'گھر ہو یا باہر، فون سے مینو سے بات کریں۔', prices:'قیمتیں', free:'مفت', fr1:'چیٹ اور آواز', fr2:'یاد دہانیاں', fr3:'ایک کردار', dl2:'ڈاؤن لوڈ', pm:'ایک بار', p1:'مفت والی ہر چیز', p2:'لائیو موڈ، سلیپ سے جگانے والے الارم', p3:'واٹس ایپ، جی میل اور کیلنڈر', p4:'فون ایپ، اپنے کردار، اپنی آواز', p5:'3 پی سی تک، ہمیشہ کے لیے', buy:'پرو خریدیں', trial:'7 دن کا ٹرائل', t1:'7 دن تک پرو کی ہر چیز', t2:'کارڈ کی ضرورت نہیں', t3:'پہلی بار کھولنے پر شروع', dl3:'آزمائیں', how:'خریدنے کے بعد', s1:'ادائیگی کے فوراً بعد لائسنس کوڈ آپ کی ای میل پر آ جاتا ہے۔', s2:'مینو ← سیٹنگز ← لائسنس کھولیں، کوڈ پیسٹ کریں اور ایکٹیویٹ دبائیں۔', s3:'پرو چالو۔ ایکٹیویٹ کرنے کے لیے ایک بار انٹرنیٹ چاہیے، پھر آف لائن بھی چلتی ہے۔', made:'استنبول میں بنی', contact:'رابطہ' }
+  tr: { h1:'Masaüstündeki <span>yapay zeka arkadaşın</span>', sub:'Mino Windows ekranında yaşar. Onunla Urduca, İngilizce, Türkçe veya Peştuca konuş: sesli cevap verir, hatırlatır, seni uyandırır, WhatsApp sesli mesajlarını dinler ve işlerinde yardım eder.', dl:'Windows için ücretsiz indir', see:'Fiyatları gör', what:'Mino neler yapar', f1:'Bir arkadaş gibi konuşur', f1d:'Eller serbest Canlı mod, gerçek sesler; istediğin an sözünü kesebilirsin.', f2:'Dört dil', f2d:'Urduca, İngilizce, Türkçe ve Peştuca, her biri için doğru ses.', f3:'Gerçekten uyandıran alarmlar', f3d:'Bilgisayarı uykudan uyandırır, ezanını veya şarkını çalar, sonra sabah özetini okur.', f4:'WhatsApp yardımcısı', f4d:'Mesajlarını yazar ve sesli mesajları dinler; göndermeden önce her zaman sorar.', f5:'Seni hatırlar', f5d:'İnsanların, planların ve sevdiklerin kendi bilgisayarında kalır.', f6:'Telefon uygulaması', f6d:'Evde ya da dışarıda, telefonundan Mino ile konuş.', prices:'Fiyatlar', free:'Ücretsiz', fr1:'Günde 30 mesaj', fr2:'Ses, Canlı mod ve alarmlar', fr3:'Hatırlatıcılar ve hafıza', dl2:'İndir', pm:'tek seferlik', p1:'Sınırsız mesaj', p2:'WhatsApp: Mino mesajları senin için gönderir', p3:'Her yerden telefon uygulaması', p4:'Kendi karakterlerin, Derin düşünme, web yardımcısı', p5:'3 bilgisayara kadar, ömür boyu', buy:'Pro satın al', trial:'7 günlük deneme', t1:'7 gün boyunca tüm Pro özellikleri', t2:'Kart gerekmez', t3:'İlk açılışta başlar', dl3:'Dene', how:'Satın aldıktan sonra', s1:'Lisans anahtarın ödemeden hemen sonra e-postana gelir.', s2:'Mino → Ayarlar → Lisans\'ı aç, anahtarı yapıştır ve Etkinleştir\'e bas.', s3:'Pro açıldı. Etkinleştirmek için bir kez internet gerekir, sonra çevrimdışı da çalışır.', made:'İstanbul\'da yapıldı', contact:'İletişim' },
+  ur: { h1:'آپ کا AI دوست <span>ڈیسک ٹاپ پر</span>', sub:'مینو آپ کی ونڈوز اسکرین پر رہتی ہے۔ اس سے اردو، انگریزی، ترکی یا پشتو میں بات کریں: یہ بول کر جواب دیتی ہے، یاد دلاتی ہے، جگاتی ہے، واٹس ایپ وائس نوٹ سنتی ہے اور کام میں مدد کرتی ہے۔', dl:'ونڈوز کے لیے مفت ڈاؤن لوڈ', see:'قیمتیں دیکھیں', what:'مینو کیا کرتی ہے', f1:'دوست کی طرح بات', f1d:'ہینڈز فری لائیو موڈ، اصلی آوازیں، اور آپ کسی بھی وقت اسے روک سکتے ہیں۔', f2:'چار زبانیں', f2d:'اردو، انگریزی، ترکی اور پشتو، ہر ایک کے لیے صحیح آواز۔', f3:'الارم جو واقعی جگائے', f3d:'پی سی کو سلیپ سے جگاتی ہے، آپ کی اذان یا گانا چلاتی ہے، پھر صبح کی بریفنگ سناتی ہے۔', f4:'واٹس ایپ مددگار', f4d:'آپ کے پیغام لکھتی ہے اور وائس نوٹ سنتی ہے، بھیجنے سے پہلے ہمیشہ پوچھتی ہے۔', f5:'آپ کو یاد رکھتی ہے', f5d:'آپ کے لوگ، منصوبے اور پسند آپ کے اپنے پی سی پر رہتے ہیں۔', f6:'فون ایپ', f6d:'گھر ہو یا باہر، فون سے مینو سے بات کریں۔', prices:'قیمتیں', free:'مفت', fr1:'روزانہ 30 پیغامات', fr2:'آواز، لائیو موڈ اور الارم', fr3:'یاد دہانیاں اور یادداشت', dl2:'ڈاؤن لوڈ', pm:'ایک بار', p1:'لامحدود پیغامات', p2:'واٹس ایپ: مینو آپ کے لیے پیغام بھیجے', p3:'کہیں سے بھی فون ایپ', p4:'اپنے کردار، گہری سوچ، ویب مددگار', p5:'3 پی سی تک، ہمیشہ کے لیے', buy:'پرو خریدیں', trial:'7 دن کا ٹرائل', t1:'7 دن تک پرو کی ہر چیز', t2:'کارڈ کی ضرورت نہیں', t3:'پہلی بار کھولنے پر شروع', dl3:'آزمائیں', how:'خریدنے کے بعد', s1:'ادائیگی کے فوراً بعد لائسنس کوڈ آپ کی ای میل پر آ جاتا ہے۔', s2:'مینو ← سیٹنگز ← لائسنس کھولیں، کوڈ پیسٹ کریں اور ایکٹیویٹ دبائیں۔', s3:'پرو چالو۔ ایکٹیویٹ کرنے کے لیے ایک بار انٹرنیٹ چاہیے، پھر آف لائن بھی چلتی ہے۔', made:'استنبول میں بنی', contact:'رابطہ' }
 };
 const orig = {}; document.querySelectorAll('[data-t]').forEach(e => orig[e.dataset.t] = e.innerHTML);
 function setLang(l) {
